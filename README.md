@@ -8,8 +8,11 @@ analysis methods. This repository holds what was done with them: each paper's
 result, the criterion fixed before the run, what we got, and what could not be
 matched. Attempts that failed are kept beside those that worked.
 
-Every number here belongs to the neurospatial commit pinned in
-`pyproject.toml`. A later neurospatial may give other numbers.
+The numbers were last recomputed in full on 2026-12-04, with neurospatial
+`094b6ec6e`. `pyproject.toml` pins a later commit, `f54bbd931`, which also
+changed replay scoring, joint decoding and dataset loading. The numbers have not
+been recomputed in full with it, so a `realdata` test that disagrees with its
+record may be showing a real change.
 
 ## Results
 

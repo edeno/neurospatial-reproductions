@@ -17,7 +17,7 @@ authors = [{ name = "Eric Denovellis" }]
 dev = ["pytest>=8.4", "pytest-xdist>=3.6", "ruff>=0.12"]
 
 [tool.uv.sources]
-# The neurospatial commit every recorded number was computed with.
+# The README says which commit the recorded numbers were computed with.
 neurospatial = { git = "https://github.com/edeno/neurospatial", rev = "f54bbd9314be9f829fcec7b290efafc1467cbe74" }
 ripple-detection = { git = "https://github.com/Eden-Kramer-Lab/ripple_detection", rev = "0eddae64a5ebf7b810fb1ec693643b1673650142" }
 
