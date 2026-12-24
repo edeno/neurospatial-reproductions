@@ -1,0 +1,50 @@
+[project]
+name = "neurospatial-reproductions"
+version = "0.1.0"
+description = "Published spatial neuroscience results recomputed with neurospatial"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "neurospatial[datasets]",
+    # Candidate-event detectors. 2.0 is not on PyPI, so it is pinned to a commit.
+    "ripple-detection",
+]
+authors = [{ name = "Eric Denovellis" }]
+
+[dependency-groups]
+dev = ["pytest>=8.4", "pytest-xdist>=3.6", "ruff>=0.12"]
+
+[tool.uv.sources]
+# The neurospatial commit every recorded number was computed with.
+neurospatial = { git = "https://github.com/edeno/neurospatial", rev = "f54bbd9314be9f829fcec7b290efafc1467cbe74" }
+ripple-detection = { git = "https://github.com/Eden-Kramer-Lab/ripple_detection", rev = "0eddae64a5ebf7b810fb1ec693643b1673650142" }
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+minversion = "8.4"
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = ["-ra", "--strict-config", "--strict-markers", "-m", "not realdata"]
+xfail_strict = true
+filterwarnings = [
+    "error",
+    # pynwb 4 defines the event types ndx-events also defines; it keeps its own.
+    "ignore:ndx-events.extensions defines a different specification",
+    "ignore:copy_mappers is deprecated:DeprecationWarning:hdmf\\.build\\.manager",
+    # POT 0.9.7's ot/datasets.py has an invalid escape, reported when first compiled.
+    "ignore:.*invalid escape sequence:SyntaxWarning",
+    "ignore:.*invalid escape sequence:DeprecationWarning",
+]
+markers = ["realdata: downloads recordings into $NEUROSPATIAL_DATA_DIR (run with -m realdata)", "slow: takes minutes"]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "C4", "SIM", "PTH", "NPY", "RUF"]
+ignore = ["E501", "B028", "RUF001", "RUF002", "RUF003"]
